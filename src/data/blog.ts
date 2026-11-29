@@ -5,6 +5,7 @@ import { BRAND_POSTS } from './blog-brands';
 import { BRAND_POSTS_MORE } from './blog-brands-more';
 import { SALES_POSTS_MORE } from './blog-sales-more';
 import { CUBE_POSTS } from './blog-cube';
+import { MTB_POSTS } from './blog-mtb';
 
 export interface BlogTable {
   /** Read by screen readers only; the section heading is the visible title. */
@@ -34,6 +35,8 @@ export interface BlogRelated {
   maxPriceCHF?: number;
   /** Product slugs for the lead photo and the two figure photos, used instead of picking from the price range. */
   imageSlugs?: string[];
+  /** Product slugs for the four "models" cards, used instead of picking from the price range (e.g. when the pool is tiny or some source images are gone). */
+  modelSlugs?: string[];
   /** Category used for the "see all" button when the filter is not a plain category (defaults to the catalogue). */
   ctaCategoryId?: string;
   /** Keyword collection landing page the "see all" button should open. */
@@ -1220,4 +1223,5 @@ export const BLOG_POSTS: BlogPost[] = [
   ...BRAND_POSTS_MORE,
   ...SALES_POSTS_MORE,
   ...CUBE_POSTS,
+  ...MTB_POSTS,
 ];

@@ -22,6 +22,8 @@ export function postPool(post: BlogPost): Product[] {
 /** Up to 4 real catalogue products matching a post, spread across the price range (best-photographed first). */
 export function relatedProducts(post: BlogPost): Product[] {
   if (!post.related) return [];
+  const pinned = (post.related.modelSlugs || []).map((s) => ALL_PRODUCTS.find((p) => p.slug === s)).filter((p): p is Product => !!p);
+  if (pinned.length) return pinned.slice(0, 4);
   const pool = postPool(post);
   if (pool.length <= 4) return pool;
   const picks = [0.1, 0.4, 0.7, 0.95].map((q) => pool[Math.min(pool.length - 1, Math.floor(q * pool.length))]);
