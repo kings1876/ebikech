@@ -6,6 +6,7 @@ import { BRAND_POSTS_MORE } from './blog-brands-more';
 import { SALES_POSTS_MORE } from './blog-sales-more';
 import { CUBE_POSTS } from './blog-cube';
 import { MTB_POSTS } from './blog-mtb';
+import { TREK_POSTS } from './blog-trek';
 
 export interface BlogTable {
   /** Read by screen readers only; the section heading is the visible title. */
@@ -1224,4 +1225,5 @@ export const BLOG_POSTS: BlogPost[] = [
   ...SALES_POSTS_MORE,
   ...CUBE_POSTS,
   ...MTB_POSTS,
+  ...TREK_POSTS,
 ];
