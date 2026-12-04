@@ -35,11 +35,26 @@ const nextConfig = {
       ['fr', 'moteur-central-ou-moteur-de-moyeu', 'mtb'],
       ['it', 'motore-centrale-o-motore-nel-mozzo', 'mtb'],
     ];
-    return old.map(([lang, slug, target]) => ({
-      source: `${lang === 'de' ? '' : '/' + lang}/blog/${slug}/`,
-      destination: to[lang][target],
-      permanent: true,
-    }));
+    // One address per page: www and the previous domain (e-bikes-zuverkaufen.ch, same paths) forward to the main domain
+    // with a permanent redirect, so search engines move the old address's ranking signals to the new one.
+    // Pages keep their trailing slash and files (sitemap.xml, images) do not, so each host gets three rules in this order.
+    const main = 'https://ebike-zu-verkaufen.ch';
+    const toMainDomain = ['www\\.ebike-zu-verkaufen\\.ch', 'e-bikes-zuverkaufen\\.ch', 'www\\.e-bikes-zuverkaufen\\.ch'].flatMap((host) => {
+      const has = [{ type: 'host', value: host }];
+      return [
+        { source: '/:path(.*\\.[a-zA-Z0-9]+)', has, destination: `${main}/:path`, permanent: true },
+        { source: '/', has, destination: `${main}/`, permanent: true },
+        { source: '/:path+', has, destination: `${main}/:path+/`, permanent: true },
+      ];
+    });
+    return [
+      ...toMainDomain,
+      ...old.map(([lang, slug, target]) => ({
+        source: `${lang === 'de' ? '' : '/' + lang}/blog/${slug}/`,
+        destination: to[lang][target],
+        permanent: true,
+      })),
+    ];
   },
   async headers() {
     const security = process.env.NODE_ENV === 'production'
